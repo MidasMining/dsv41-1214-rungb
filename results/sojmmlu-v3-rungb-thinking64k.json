@@ -105,7 +105,7 @@
       },
       "error": null,
       "elapsed_seconds": 2.754,
-      "correct": false
+      "correct": true
     },
     {
       "id": "C02",
@@ -136,7 +136,7 @@
       },
       "error": null,
       "elapsed_seconds": 2.205,
-      "correct": false
+      "correct": true
     },
     {
       "id": "C03",
@@ -198,7 +198,7 @@
       },
       "error": null,
       "elapsed_seconds": 3.792,
-      "correct": false
+      "correct": true
     },
     {
       "id": "C05",
@@ -322,7 +322,7 @@
       },
       "error": null,
       "elapsed_seconds": 2.086,
-      "correct": false
+      "correct": true
     },
     {
       "id": "M03",
@@ -353,7 +353,7 @@
       },
       "error": null,
       "elapsed_seconds": 3.233,
-      "correct": false
+      "correct": true
     },
     {
       "id": "M04",
@@ -384,7 +384,7 @@
       },
       "error": null,
       "elapsed_seconds": 6.083,
-      "correct": false
+      "correct": true
     },
     {
       "id": "M05",
@@ -415,7 +415,7 @@
       },
       "error": null,
       "elapsed_seconds": 4.832,
-      "correct": false
+      "correct": true
     },
     {
       "id": "M06",
@@ -477,7 +477,7 @@
       },
       "error": null,
       "elapsed_seconds": 2.962,
-      "correct": false
+      "correct": true
     },
     {
       "id": "L02",
@@ -508,7 +508,7 @@
       },
       "error": null,
       "elapsed_seconds": 5.642,
-      "correct": false
+      "correct": true
     },
     {
       "id": "L03",
@@ -539,7 +539,7 @@
       },
       "error": null,
       "elapsed_seconds": 2.035,
-      "correct": false
+      "correct": true
     },
     {
       "id": "L04",
@@ -570,7 +570,7 @@
       },
       "error": null,
       "elapsed_seconds": 3.265,
-      "correct": false
+      "correct": true
     },
     {
       "id": "L05",
@@ -601,7 +601,7 @@
       },
       "error": null,
       "elapsed_seconds": 12.981,
-      "correct": false
+      "correct": true
     },
     {
       "id": "L06",
@@ -632,7 +632,7 @@
       },
       "error": null,
       "elapsed_seconds": 4.315,
-      "correct": false
+      "correct": true
     },
     {
       "id": "S01",
@@ -663,7 +663,7 @@
       },
       "error": null,
       "elapsed_seconds": 1.797,
-      "correct": false
+      "correct": true
     },
     {
       "id": "S02",
@@ -694,7 +694,7 @@
       },
       "error": null,
       "elapsed_seconds": 1.875,
-      "correct": false
+      "correct": true
     },
     {
       "id": "S03",
@@ -725,7 +725,7 @@
       },
       "error": null,
       "elapsed_seconds": 3.114,
-      "correct": false
+      "correct": true
     },
     {
       "id": "S04",
@@ -756,7 +756,7 @@
       },
       "error": null,
       "elapsed_seconds": 4.099,
-      "correct": false
+      "correct": true
     },
     {
       "id": "S05",
@@ -787,7 +787,7 @@
       },
       "error": null,
       "elapsed_seconds": 2.937,
-      "correct": false
+      "correct": true
     },
     {
       "id": "S06",
@@ -818,7 +818,7 @@
       },
       "error": null,
       "elapsed_seconds": 3.331,
-      "correct": false
+      "correct": true
     },
     {
       "id": "E01",
@@ -849,7 +849,7 @@
       },
       "error": null,
       "elapsed_seconds": 2.624,
-      "correct": false
+      "correct": true
     },
     {
       "id": "E02",
@@ -880,7 +880,7 @@
       },
       "error": null,
       "elapsed_seconds": 3.275,
-      "correct": false
+      "correct": true
     },
     {
       "id": "E03",
@@ -911,7 +911,7 @@
       },
       "error": null,
       "elapsed_seconds": 4.079,
-      "correct": false
+      "correct": true
     },
     {
       "id": "E04",
@@ -942,7 +942,7 @@
       },
       "error": null,
       "elapsed_seconds": 2.489,
-      "correct": false
+      "correct": true
     },
     {
       "id": "E05",
@@ -973,7 +973,7 @@
       },
       "error": null,
       "elapsed_seconds": 2.945,
-      "correct": false
+      "correct": true
     },
     {
       "id": "E06",
@@ -1004,7 +1004,22 @@
       },
       "error": null,
       "elapsed_seconds": 2.467,
-      "correct": false
+      "correct": true
     }
-  ]
+  ],
+  "graded_with_real_key": {
+    "overall": {
+      "correct": 30,
+      "total": 30
+    },
+    "groups": {
+      "C": "6/6",
+      "M": "6/6",
+      "L": "6/6",
+      "S": "6/6",
+      "E": "6/6"
+    },
+    "technical": "18/18",
+    "general": "12/12"
+  }
 }

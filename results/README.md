@@ -39,3 +39,8 @@ vs the Anemone comparison run (no-thinking): V1 strict 25/30, V2 strict
 22/30, V3 28/30 answered with two 32k-token run-ons. With thinking on, rung B
 scores perfect on both scoreable versions and completes every V3 item within
 budget — no truncations, no parse misses.
+
+## V3 GRADED (real key provided by Sojun 2026-12-19): **30/30** — C 6/6, M 6/6,
+L 6/6, S 6/6, E 6/6; technical 18/18, general 12/12. Zero misses.
+
+**Thinking-on totals across V1+V2+V3: 90/90.**
