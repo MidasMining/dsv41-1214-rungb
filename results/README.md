@@ -23,3 +23,19 @@ parse rules; lenient ties at 30/30.
   run-ons on our config), unscored — the V3 grading key is private.
   (Anemone: 28/30 answered, 2 hit the 32,768-token limit.)
 - Thinking pinned off on all runs (enable_thinking: false).
+
+## Thinking-on runs (Sojun's protocol: thinking on, 64k generation budget)
+
+Re-run 2026-12-19 with `enable_thinking: true` + `--max-tokens 65536` (the
+bench author's instruction), same endpoint/config:
+
+- **V1: 30/30 strict, 0 errors** (36.98 s)
+- **V2: 30/30 strict, 0 errors** — moderate/hard/challenge all 10/10 (58.69 s)
+- **V3: 30/30 answered, 0 parse errors, NO 32k-token run-ons** (138.29 s;
+  unscored — the V3 grading key is private). Reasoning chains: median ~366,
+  max 4,383 tokens (thinking engaged and completing within budget).
+
+vs the Anemone comparison run (no-thinking): V1 strict 25/30, V2 strict
+22/30, V3 28/30 answered with two 32k-token run-ons. With thinking on, rung B
+scores perfect on both scoreable versions and completes every V3 item within
+budget — no truncations, no parse misses.

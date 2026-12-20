@@ -1,0 +1,1010 @@
+{
+  "benchmark": "SojMMLU-30v1",
+  "version": "v1",
+  "model": "deepseek-v4.1-flash",
+  "endpoint": "http://127.0.0.1:8323/v1",
+  "subset": "full",
+  "temperature": 0.0,
+  "max_tokens": 65536,
+  "total_elapsed_seconds": 36.976,
+  "summary": {
+    "overall": {
+      "correct": 30,
+      "total": 30,
+      "answered": 30,
+      "errors": 0
+    },
+    "groups": {
+      "C": {
+        "correct": 6,
+        "total": 6,
+        "answered": 6,
+        "errors": 0
+      },
+      "M": {
+        "correct": 6,
+        "total": 6,
+        "answered": 6,
+        "errors": 0
+      },
+      "L": {
+        "correct": 6,
+        "total": 6,
+        "answered": 6,
+        "errors": 0
+      },
+      "S": {
+        "correct": 6,
+        "total": 6,
+        "answered": 6,
+        "errors": 0
+      },
+      "E": {
+        "correct": 6,
+        "total": 6,
+        "answered": 6,
+        "errors": 0
+      }
+    },
+    "tiers": {
+      "basic": {
+        "correct": 10,
+        "total": 10,
+        "answered": 10,
+        "errors": 0
+      },
+      "applied": {
+        "correct": 10,
+        "total": 10,
+        "answered": 10,
+        "errors": 0
+      },
+      "stretch": {
+        "correct": 10,
+        "total": 10,
+        "answered": 10,
+        "errors": 0
+      }
+    },
+    "technical": {
+      "correct": 18,
+      "total": 18
+    },
+    "general": {
+      "correct": 12,
+      "total": 12
+    }
+  },
+  "records": [
+    {
+      "id": "C01",
+      "domain": "C",
+      "tier": "basic",
+      "answer": "D",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 159,
+        "total_tokens": 240,
+        "completion_tokens": 81,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 76
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: D",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully. a=[1,2,3], b=a alias, c shallow copy [1,2,3]. b[0]=5 modifies a -> [5,2,3]. c.append(a[0]) -> c [1,2,3,5]. sum a=10, sum c=11. D. Final exact."
+      },
+      "error": null,
+      "elapsed_seconds": 0.862,
+      "correct": true
+    },
+    {
+      "id": "C02",
+      "domain": "C",
+      "tier": "basic",
+      "answer": "A",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 218,
+        "total_tokens": 427,
+        "completion_tokens": 209,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 118
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "Filtering `user_id <= 3` leaves 4 rows: `(1,10)`, `(1,NULL)`, `(2,10)`, `(3,20)`.\n\n- `COUNT(*)` = 4\n- `COUNT(points)` ignores NULL = 3\n- `COUNT(DISTINCT points)` counts distinct non-NULL values (10, 20) = 2\n\nANSWER: A",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully. Filter user_id <=3 includes rows: user1 10, user1 NULL, user2 10, user3 20. That's 4 rows. COUNT(*) =4. COUNT(points) ignores null =3 (10,10,20). COUNT(DISTINCT points) ignores null, distinct non-null values 10,20 =2. So (4,3,2) A. Need final exact. Could include explanation? Final line must exactly ANSWER: X and nothing after. We can concise. Ensure final line."
+      },
+      "error": null,
+      "elapsed_seconds": 1.465,
+      "correct": true
+    },
+    {
+      "id": "C03",
+      "domain": "C",
+      "tier": "applied",
+      "answer": "E",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 146,
+        "total_tokens": 226,
+        "completion_tokens": 80,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 75
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: E",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need compute. f0=0 f1=1. f2=f1+2f0=1. f3=f2+2f1=1+2=3. f4=f3+2f2=3+2=5. f5=f4+2f3=5+6=11. E. Need final exact."
+      },
+      "error": null,
+      "elapsed_seconds": 0.719,
+      "correct": true
+    },
+    {
+      "id": "C04",
+      "domain": "C",
+      "tier": "applied",
+      "answer": "B",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 164,
+        "total_tokens": 322,
+        "completion_tokens": 158,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 94
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "The outer loop runs for \\(i = 1, 2, 4, \\dots < n\\). The total work is the sum of these powers of two, which is a geometric series bounded by \\(O(n)\\) and \\(\\Omega(n)\\). Thus the tight complexity is \\(\\Theta(n)\\).\n\nANSWER: B",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully. Code i=1 while i<n: inner j range(i) work constant. i*=2. Sum i over powers 1,2,4,... < n. Geometric sum ~ 2*largest < 2n? If n not power. Theta(n). Need final exact line. Could include explanation? Final line must exactly ANSWER: X and nothing after. We can provide concise explanation then final. Ensure final line."
+      },
+      "error": null,
+      "elapsed_seconds": 1.333,
+      "correct": true
+    },
+    {
+      "id": "C05",
+      "domain": "C",
+      "tier": "stretch",
+      "answer": "C",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 237,
+        "total_tokens": 364,
+        "completion_tokens": 127,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 90
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "The left boundary must never move backward. When a character repeats, update it to the larger of its current position and one past the character\u2019s previous occurrence.\n\nANSWER: C",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully. Standard sliding window longest substring no repeats. On duplicate, left = max(left, last[ch]+1). Because last occurrence may be before current left; setting left backwards would break. A min wrong. C correct. Need final exact. Could include explanation? User says final line exactly ANSWER: X, do not append after. We can provide concise explanation then final line. Need ensure final line. Answer C."
+      },
+      "error": null,
+      "elapsed_seconds": 1.21,
+      "correct": true
+    },
+    {
+      "id": "C06",
+      "domain": "C",
+      "tier": "stretch",
+      "answer": "B",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 208,
+        "total_tokens": 511,
+        "completion_tokens": 303,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 260
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "The shortest directed path is A \u2192 C \u2192 B \u2192 E \u2192 D \u2192 F, with total weight:\n\n2 + 1 + 4 + 1 + 2 = 10\n\nANSWER: B",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully compute shortest path directed weighted positive. Edges list.\n\nA->B 4, A->C 2.\nC->B 1, B->D 5, C->D 9, B->E 4, E->D1, D->F2, E->F7, C->F12.\n\nFind shortest A to F.\n\nPaths:\nA-C-B-E-D-F: 2+1+4+1+2=10.\nA-C-B-D-F:2+1+5+2=10.\nA-B-E-D-F:4+4+1+2=11.\nA-B-D-F:4+5+2=11.\nA-C-D-F:2+9+2=13.\nA-C-F=14? 2+12=14.\nA-C-B-E-F:2+1+4+7=14.\nA-B-E-F=4+4+7=15.\nMaybe A-C-B-E-D-F 10. Option B 10. Check A-C-B? yes. Could there be A-C-B-E-D-F 10. Minimum 10. Answer B.\n\nNeed final line exact. Could include explanation then final. Ensure final line ANSWER: B."
+      },
+      "error": null,
+      "elapsed_seconds": 1.872,
+      "correct": true
+    },
+    {
+      "id": "M01",
+      "domain": "M",
+      "tier": "basic",
+      "answer": "C",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 136,
+        "total_tokens": 270,
+        "completion_tokens": 134,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 68
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "The outcomes with sum 8 are \\((2,6),(3,5),(4,4),(5,3),(6,2)\\), five equally likely possibilities. At least one die shows 3 in \\((3,5)\\) and \\((5,3)\\), so the probability is \\(2/5\\).\n\nANSWER: C",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully. Sum 8 outcomes ordered: (2,6),(3,5),(4,4),(5,3),(6,2) =5 equally likely conditional. At least one 3: (3,5),(5,3)=2. Prob 2/5 C. Need final exact."
+      },
+      "error": null,
+      "elapsed_seconds": 0.999,
+      "correct": true
+    },
+    {
+      "id": "M02",
+      "domain": "M",
+      "tier": "basic",
+      "answer": "E",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 124,
+        "total_tokens": 259,
+        "completion_tokens": 135,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 104
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "x = 5, y = 2, so x\u00b2 \u2212 y\u00b2 = 25 \u2212 4 = 21.\n\nANSWER: E",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need solve. Need final exact. Let's solve. Equations: x-y=3. 3x+2y=19. Substitute x=y+3: 3(y+3)+2y=19 =>5y+9=19=> y=2, x=5. x^2-y^2=25-4=21 E. Need final line exactly ANSWER: E. Could include brief? User says final line must exactly. We can just answer maybe concise. Ensure no after."
+      },
+      "error": null,
+      "elapsed_seconds": 0.998,
+      "correct": true
+    },
+    {
+      "id": "M03",
+      "domain": "M",
+      "tier": "applied",
+      "answer": "B",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 145,
+        "total_tokens": 339,
+        "completion_tokens": 194,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 127
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "Using Bayes\u2019 theorem:\n\n\\[\nP(D\\mid +)=\\frac{0.01(0.90)}{0.01(0.90)+0.99(0.05)}\n=\\frac{0.009}{0.009+0.0495}\n=\\frac{2}{13}\n\\]\n\nANSWER: B",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need calculate Bayes. Prevalence .01. Sens .9. Spec .95 => false pos .05. P(D|+) = .01*.9 / (.01*.9 + .99*.05) = .009 / (.009 + .0495)= .009/.0585 = 9/58.5? multiply 1000:9/58.5 = 18/117 = 6/39=2/13. B. Need final exact line. Could include explanation? User says solve carefully final line exact. We can concise. Ensure final line ANSWER: B. No after."
+      },
+      "error": null,
+      "elapsed_seconds": 1.296,
+      "correct": true
+    },
+    {
+      "id": "M04",
+      "domain": "M",
+      "tier": "applied",
+      "answer": "A",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 126,
+        "total_tokens": 230,
+        "completion_tokens": 104,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 99
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: A",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need calculate sample variance. Mean = (2+4+4+6)/4=16/4=4. Deviations squared: (2-4)^2=4, 0,0,(6-4)^2=4 sum=8. Divide n-1=3 => 8/3. A. Need final exact line. Could include brief? Final line must exactly ANSWER: A. They say final line exactly. We can just answer."
+      },
+      "error": null,
+      "elapsed_seconds": 0.892,
+      "correct": true
+    },
+    {
+      "id": "M05",
+      "domain": "M",
+      "tier": "stretch",
+      "answer": "D",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 133,
+        "total_tokens": 560,
+        "completion_tokens": 427,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 298
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "Choose 2 even digits from 5 and 2 odd digits from 5. For each set, arrange the four distinct digits, excluding arrangements with 0 first.\n\n- Even pairs containing 0: 4 choices; each with 10 odd pairs. Valid arrangements: \\(4!-3!=18\\).\n- Even pairs not containing 0: \\(\\binom{4}{2}=6\\) choices; each with 10 odd pairs. Valid arrangements: \\(4!=24\\).\n\nTotal:\n\\[\n10\\left(4\\cdot18+6\\cdot24\\right)=10(72+144)=2160.\n\\]\n\nANSWER: D",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need solve. Need careful. Four-digit decimal strings? \"four-digit decimal strings\" with nonzero first digit means 4-digit numbers. Four distinct digits, exactly two even digits (0 even), first nonzero.\n\nNeed count.\n\nDigits 0-9: evens {0,2,4,6,8}=5, odds {1,3,5,7,9}=5. Choose exactly 2 evens and 2 odds distinct. Arrange 4 positions, first nonzero.\n\nCount total arrangements minus leading zero.\n\nChoose evens C(5,2)=10, odds C(5,2)=10 => 100 sets. For each set, arrangements 4! =24, but if includes 0, leading zero invalid: arrangements with 0 first =3! =6. If no 0, all 24.\n\nAmong even pairs: pairs including 0: choose other even from 4 =4. pairs no 0: C(4,2)=6. For each odd pair 10.\nCount = odd pairs 10 * [4 even pairs incl0 * (24-6=18) + 6 no0 *24] =10*(4*18+6*24)=10*(72+144)=2160. D.\n\nCheck maybe \"decimal strings\" could allow leading? explicitly nonzero first digit. yes.\n\nNeed final line exact. Could provide concise explanation then final. Ensure final line ANSWER: D."
+      },
+      "error": null,
+      "elapsed_seconds": 2.655,
+      "correct": true
+    },
+    {
+      "id": "M06",
+      "domain": "M",
+      "tier": "stretch",
+      "answer": "D",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 137,
+        "total_tokens": 388,
+        "completion_tokens": 251,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 246
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: D",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need solve. Need careful. Congruences mod 5,7,9 pairwise coprime product315. Need smallest nonnegative.\n\nn \u22612 mod5, \u22613 mod7, \u22614 mod9.\n\nCheck options maybe. Let's solve CRT.\n\nn=2+5a. mod7: 2+5a \u22613 =>5a\u22611 mod7. inverse 5 mod7=3 (5*3=15=1), a\u22613 mod7. a=3+7b. n=2+5(3+7b)=17+35b. mod9: 17+35b \u22614 mod9. 17\u22618,35\u22618 mod9. 8+8b\u22614 =>8b\u2261 -4 \u22615 mod9. inverse 8 mod9=8 (or -1), b\u22615*8=40\u22614 mod9. b=4+9c. n=17+35*4=157 +315c. smallest nonnegative 157. Option D. Check 157 mod5=2, mod7 157=154+3, mod9 153+4. yes.\n\nFinal exact."
+      },
+      "error": null,
+      "elapsed_seconds": 1.54,
+      "correct": true
+    },
+    {
+      "id": "L01",
+      "domain": "L",
+      "tier": "basic",
+      "answer": "A",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 147,
+        "total_tokens": 210,
+        "completion_tokens": 63,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 58
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: A",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need reason. All raals are sils. No sils are zeks. At least one raal exists. Thus exists raal -> sil -> not zek. So at least one raal not zek. A. Check others no. Final exact."
+      },
+      "error": null,
+      "elapsed_seconds": 0.687,
+      "correct": true
+    },
+    {
+      "id": "L02",
+      "domain": "L",
+      "tier": "basic",
+      "answer": "C",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 166,
+        "total_tokens": 350,
+        "completion_tokens": 184,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 179
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: C",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully. Rules: A before C. B immediately before D. C not last. Check options.\n\nA B,D,A,C: A before C yes positions3<4. B immediately before D positions1,2 yes. C last -> violates cannot last. no.\nB A,B,D,C: A before C pos1<4 yes. B immediately before D pos2,3 yes. C last violates. no.\nC A,C,B,D: A before C yes 1<2. B immediately before D 3,4 yes. C not last pos2 yes. satisfies. Answer C.\nD C,A,B,D: A before C? A pos2, C pos1 no.\nE B,A,D,C: B immediately before D? B pos1, D pos3 no (A between). Also C last violates. no.\n\nFinal exact."
+      },
+      "error": null,
+      "elapsed_seconds": 1.348,
+      "correct": true
+    },
+    {
+      "id": "L03",
+      "domain": "L",
+      "tier": "applied",
+      "answer": "D",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 154,
+        "total_tokens": 513,
+        "completion_tokens": 359,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 237
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "Let truth values be \\(a,b,c\\). The statements give:\n- \\(a = \\neg b\\)\n- \\(b = \\neg c\\)\n- \\(c = \\neg a \\land \\neg b\\)\n\nFrom the first two, \\(a=c\\) and \\(b=\\neg c\\). Substituting into C\u2019s statement gives \\(c = \\neg c \\land c\\), which is impossible unless \\(c\\) is false. Thus \\(c=\\text{false}\\), \\(b=\\text{true}\\), and \\(a=\\text{false}\\). Only B tells the truth.\n\nANSWER: D",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need solve. Need be careful self-referential-ish truth values. Let a,b,c booleans truth of statements. A says not b => a = \u00acb. B says not c => b = \u00acc. C says both A and B false => c = (\u00aca \u2227 \u00acb). Need solve fixed point.\n\nSubstitute a=\u00acb, b=\u00acc. Then a = \u00ac(\u00acc)=c. b=\u00acc. C equation c = \u00aca \u2227 \u00acb. Since a=c, \u00aca=\u00acc. b=\u00acc so \u00acb=c. RHS = \u00acc \u2227 c = false. Thus c=false. Then b=true, a=false? Wait a=c=false. Check C statement: both A and B false: A false true, B true so false. c false yes. A says B false: B true so A statement false. B says C false: C false so true. Thus only B truth. Answer D.\n\nNeed final exact. Could include explanation? User says final line exactly ANSWER: X, do not append after. We can provide concise reasoning then final line. Ensure final line."
+      },
+      "error": null,
+      "elapsed_seconds": 2.326,
+      "correct": true
+    },
+    {
+      "id": "L04",
+      "domain": "L",
+      "tier": "applied",
+      "answer": "E",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 143,
+        "total_tokens": 278,
+        "completion_tokens": 135,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 130
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: E",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully parse. Three switches each ON/OFF exactly two ON. Implications: If P ON -> R ON. If Q ON -> R OFF. Exactly two ON means one off. Need find assignment satisfying.\n\nEnumerate off one:\nP off: Q,R on. Q on -> R off contradiction. no.\nQ off: P,R on. P on -> R on okay. Q off no condition. satisfies. Thus Q off.\nR off: P,Q on. P on -> R on contradiction; Q on -> R off okay but P fails. no.\nSo only Q off. Answer E. Need final exact."
+      },
+      "error": null,
+      "elapsed_seconds": 1.166,
+      "correct": true
+    },
+    {
+      "id": "L05",
+      "domain": "L",
+      "tier": "stretch",
+      "answer": "B",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 157,
+        "total_tokens": 584,
+        "completion_tokens": 427,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 235
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "Let \\(S_i\\) denote the truth value of statement \\(i\\).\n\n- Statement 2 says statement 1 is false, so \\(S_2=\\neg S_1\\).\n- Statement 3 says statement 2 is true, so \\(S_3=S_2=\\neg S_1\\).\n- Statement 4 says statement 3 is false, so \\(S_4=\\neg S_3=S_1\\).\n\nThus the truth values are \\((S_1,\\neg S_1,\\neg S_1,S_1)\\). If \\(S_1\\) is true, exactly statements 1 and 4 are true, giving exactly two true statements\u2014consistent with statement 1. If \\(S_1\\) is false, statements 2 and 3 are true, again making exactly two true, which would make statement 1 true\u2014a contradiction.\n\nTherefore statements 1 and 4 are true.\n\nANSWER: B",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need solve. Need be careful self-referential. Let truth values s1..s4. Statements content:\n1: Exactly two of these four statements are true. So s1 \u2194 (sum si =2).\n2: Statement1 false. s2 \u2194 \u00acs1.\n3: Statement2 true. s3 \u2194 s2.\n4: Statement3 false. s4 \u2194 \u00acs3.\n\nNeed find consistent assignments. Let s2=not s1. s3=s2=not s1. s4=not s3 = s1. Thus values: s1=x, s2=\u00acx, s3=\u00acx, s4=x. Sum = if x=1: 1+0+0+1=2. Then statement1 content exactly two true is true, matches x=1. Consistent. If x=0: 0+1+1+0=2, then statement1 content true, but s1=0 contradiction. So unique x=1. True statements 1 and4. Answer B.\n\nNeed final line exact. Could include explanation then final. Ensure final line ANSWER: B."
+      },
+      "error": null,
+      "elapsed_seconds": 2.481,
+      "correct": true
+    },
+    {
+      "id": "L06",
+      "domain": "L",
+      "tier": "stretch",
+      "answer": "C",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 118,
+        "total_tokens": 224,
+        "completion_tokens": 106,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 77
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "There are \\(\\binom{8-3+1}{3}=\\binom{6}{3}=20\\) such strings.\n\nANSWER: C",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need solve. Length 8 exactly 3 ones no adjacent. Count choose positions 1..8 size3 no consecutive. Standard C(n-k+1,k)=C(8-3+1,3)=C(6,3)=20. Option C. Need final exact. Could include brief? Final line exactly ANSWER: C. Ensure no after."
+      },
+      "error": null,
+      "elapsed_seconds": 0.886,
+      "correct": true
+    },
+    {
+      "id": "S01",
+      "domain": "S",
+      "tier": "basic",
+      "answer": "E",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 136,
+        "total_tokens": 260,
+        "completion_tokens": 124,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 72
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "The equivalent resistance is \\(R = \\frac{1}{1/3 + 1/6} = 2\\ \\Omega\\). Thus \\(I = V/R = 12/2 = 6\\ \\text{A}\\).\n\nANSWER: E",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need careful. Parallel resistors 3 and 6: equivalent 1/(1/3+1/6)=1/(1/2)=2 ohm. I=V/R=12/2=6 A. Option E. Need final line exact. Could include brief? Final line must exactly ANSWER: E. Ensure no after."
+      },
+      "error": null,
+      "elapsed_seconds": 1.031,
+      "correct": true
+    },
+    {
+      "id": "S02",
+      "domain": "S",
+      "tier": "basic",
+      "answer": "B",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 147,
+        "total_tokens": 289,
+        "completion_tokens": 142,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 111
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "O2 is limiting: 2 mol O2 reacts with 4 mol H2 to produce 4 mol H2O.\n\nANSWER: B",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully. Reaction stoich 2 H2 + O2 -> 2 H2O. Initial H2 5, O2 2. Determine limiting: H2 requires O2 2.5, available 2 => O2 limiting? O2 2 consumes H2 4, produces H2O 4. H2 leftover 1. So water 4. B. Final exact line. Need maybe concise. Ensure final line exactly ANSWER: B. Could include explanation before. Final line exact."
+      },
+      "error": null,
+      "elapsed_seconds": 1.092,
+      "correct": true
+    },
+    {
+      "id": "S03",
+      "domain": "S",
+      "tier": "applied",
+      "answer": "A",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 144,
+        "total_tokens": 269,
+        "completion_tokens": 125,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 55
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "The probability of genotype aa is \\(1/4\\), and the probability of at least one dominant B allele (BB or Bb) is \\(3/4\\). Since the genes assort independently:\n\n\\[\n\\frac{1}{4} \\times \\frac{3}{4} = \\frac{3}{16}\n\\]\n\nANSWER: A",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need careful. Parents AaBb x AaBb independent. Probability aa = 1/4. At least one dominant B allele = BB or Bb = 3/4. Independent product = 3/16. A. Final exact."
+      },
+      "error": null,
+      "elapsed_seconds": 0.964,
+      "correct": true
+    },
+    {
+      "id": "S04",
+      "domain": "S",
+      "tier": "applied",
+      "answer": "C",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 151,
+        "total_tokens": 244,
+        "completion_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 88
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: C",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need careful. Initial parent 80, daughter 0. Now parent 20 daughter 60 total 80. Decay parent -> daughter. Parent fraction remaining 20/80=1/4 = (1/2)^2. Two half-lives. Option C. Need final exact line. Could include brief? Final line must exactly ANSWER: C. They say final line exactly. We can just answer."
+      },
+      "error": null,
+      "elapsed_seconds": 0.929,
+      "correct": true
+    },
+    {
+      "id": "S05",
+      "domain": "S",
+      "tier": "stretch",
+      "answer": "D",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 173,
+        "total_tokens": 448,
+        "completion_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 201
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "Stage 1 finishes item 1 at 3 ms. Stage 2 then processes all 10 items sequentially at 7 ms each, finishing at \\(3 + 10 \\times 7 = 73\\) ms. Stage 1 keeps up because it finishes item 10 at 30 ms, well before Stage 2 needs it.\n\nANSWER: D",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully pipeline. Stage1 3ms each, stage2 7ms each. Items in order. Start both idle. Stage1 item1 0-3, stage2 can start item1 at 3, finishes 10. Stage1 item2 3-6, item3 6-9, item4 9-12 etc. Stage2 sequential 7 each: item1 3-10, item2 10-17, ... item10 starts? Stage2 item k start = 3 + (k-1)*7 if available. Stage1 completion item k = 3k. Need max? For k=10 stage1 completes 30, stage2 start for item10 = 3+9*7=66, available yes. Finish = 3+10*7=73. Answer D. Need final exact. Could include explanation? Final line exact. Desired maybe concise. Ensure final line ANSWER: D."
+      },
+      "error": null,
+      "elapsed_seconds": 1.851,
+      "correct": true
+    },
+    {
+      "id": "S06",
+      "domain": "S",
+      "tier": "stretch",
+      "answer": "A",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 148,
+        "total_tokens": 226,
+        "completion_tokens": 78,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 73
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: A",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need careful. Repetition 3 majority. Incorrect if at least 2 of 3 flipped. p=.1. P = C3,2 p^2(1-p)+p^3 =3*.01*.9 + .001 = .027+.001=.028 =2.8%. A. Final exact line."
+      },
+      "error": null,
+      "elapsed_seconds": 0.796,
+      "correct": true
+    },
+    {
+      "id": "E01",
+      "domain": "E",
+      "tier": "basic",
+      "answer": "B",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 173,
+        "total_tokens": 278,
+        "completion_tokens": 105,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 100
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: B",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully parse. Submitted Thursday exactly 16:00. Rule before 16 processed next business day. At or after 16 processed second business day after submission. Thursday at 16 counts at/after. Business days Mon-Fri. \"second business day after submission\" Need ambiguity: after Thursday: first business day after = Friday, second = Monday. So processed Monday. Option B. Need final exact. Could include brief? Final line exact. Ensure no append after."
+      },
+      "error": null,
+      "elapsed_seconds": 1.004,
+      "correct": true
+    },
+    {
+      "id": "E02",
+      "domain": "E",
+      "tier": "basic",
+      "answer": "D",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 173,
+        "total_tokens": 256,
+        "completion_tokens": 83,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 46
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "Week A: 20/200 = 10%. Week B: 18/120 = 15%. Week B is higher by 5 percentage points.\n\nANSWER: D",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully. Conversion rate purchases/visitors. Week A 20/200=10%. Week B 18/120=15%. B higher by 5 percentage points. D. Need final exact."
+      },
+      "error": null,
+      "elapsed_seconds": 0.802,
+      "correct": true
+    },
+    {
+      "id": "E03",
+      "domain": "E",
+      "tier": "applied",
+      "answer": "C",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 182,
+        "total_tokens": 248,
+        "completion_tokens": 66,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 27
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "The study is observational and participants self-selected, so the 8-point difference is an association, not evidence of causation. Selection bias and confounding are not ruled out.\n\nANSWER: C",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need final exact. Explain maybe concise. Correct C. Need final line exactly ANSWER: C. Ensure no after."
+      },
+      "error": null,
+      "elapsed_seconds": 0.793,
+      "correct": true
+    },
+    {
+      "id": "E04",
+      "domain": "E",
+      "tier": "applied",
+      "answer": "E",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 158,
+        "total_tokens": 246,
+        "completion_tokens": 88,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 83
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: E",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need parse. Four editors six manuscripts. Every editor reviewed at least one. No manuscript reviewed by all four. Which must true. A contradicts premise. B not necessarily. C not necessarily. D not necessarily. E: For each manuscript, at least one editor did not review it. This is exactly no manuscript reviewed by all four editors. Yes must true. Answer E. Need final exact."
+      },
+      "error": null,
+      "elapsed_seconds": 0.824,
+      "correct": true
+    },
+    {
+      "id": "E05",
+      "domain": "E",
+      "tier": "stretch",
+      "answer": "A",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 199,
+        "total_tokens": 302,
+        "completion_tokens": 103,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 98
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: A",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully compute. Hospital A mild 90/100=90%; severe 1/10=10%; overall 91/110=82.727%. B mild 19/20=95%; severe 70/100=70%; overall 89/120=74.1667%. B higher both groups (95>90,70>10), A higher overall (82.7>74.2). Simpson paradox. A. Need final exact."
+      },
+      "error": null,
+      "elapsed_seconds": 0.95,
+      "correct": true
+    },
+    {
+      "id": "E06",
+      "domain": "E",
+      "tier": "stretch",
+      "answer": "E",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 164,
+        "total_tokens": 317,
+        "completion_tokens": 153,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "created_cache_tokens": 128,
+          "multimodal_tokens": null
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 148
+        }
+      },
+      "response": {
+        "role": "assistant",
+        "content": "ANSWER: E",
+        "refusal": null,
+        "audio": null,
+        "function_call": null,
+        "reasoning": "We need answer. Need carefully logic. Statements: Every cache entry written before noon was invalidated. Some entries written after noon were also invalidated. No invalidated entry can be served. Conclusion necessarily follows. E: at least one after-noon entry cannot be served. Since some after-noon invalidated, and no invalidated can be served, at least one after-noon cannot be served. Yes E. A says every after-noon cannot served too strong. B false. C? before invalidated cannot served, so no before served (assuming entries? \"some before entries\"? Every before invalidated, no invalidated served => no before served; C says some served false). D too strong. E. Final exact."
+      },
+      "error": null,
+      "elapsed_seconds": 1.205,
+      "correct": true
+    }
+  ]
+}
