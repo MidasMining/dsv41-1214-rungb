@@ -32,3 +32,9 @@ capability tests (multi-bug code repair, numeric pipelines, retrieval).
 `parallel-seqs64-spec3/parallel_benchmark_20261219_192540.json` and
 `quality-spec3/comparison_20261219_200409.json` are the final-config runs;
 the other dirs preserve the A/B history (base → seqs64 → moev2 → spec3).
+
+**Note on `quality-seqs64/comparison_20261219_145916.json` (1/22):** this is
+the crashed first seqs=64 attempt — the run died mid-suite on the
+`Workspace is locked` assert (the bug that led to the workspace-M floor fix
+in the port). Its immediate retry (`…_150257.json`) passed 22/22. The failed
+file is kept as evidence of the bug, not as a config measurement.

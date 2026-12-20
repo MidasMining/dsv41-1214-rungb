@@ -26,7 +26,6 @@ docker run \
   -e VLLM_DSV4_MXFP4_DECODE_MAX_TOKENS=192 \
   -e VLLM_DSPARK_DRAFT_HEAD_FP8=0 \
   -e VLLM_DSV41_OPT_PROFILE=auto \
-  -e VLLM_DSV41_OFFLOAD_VISION_EMBED=1 \
   -e VLLM_USE_BREAKABLE_CUDAGRAPH=1 \
   -e VLLM_DSV41_SUBWIDTH_GRAPHS=1,2,4,8,16,32,64:2-5 \
   -e VLLM_DSV41_ENGRAM_SHM_DIR=/engram-shm \
@@ -77,7 +76,7 @@ docker run \
   --enable-prefix-caching \
   --enable-prompt-tokens-details \
   '--engram-config={"cpu_offload":true}' \
-  '--speculative-config={"method":"dspark","num_speculative_tokens":5,"use_local_argmax_reduction":true,"enable_adaptive_verification":true,"adaptive_verification_decay":0.95}' \
+  '--speculative-config={"method":"dspark","num_speculative_tokens":3,"use_local_argmax_reduction":true,"enable_adaptive_verification":false,"adaptive_verification_decay":0.95}' \
   --tokenizer-mode=deepseek_v41 \
   --enable-auto-tool-choice \
   --tool-call-parser=deepseek_v41 \
