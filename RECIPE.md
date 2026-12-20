@@ -4,6 +4,31 @@ Working config as of 2026-12-19, thread #2. This is the exact, verified
 configuration — every piece below ran green end-to-end (quality 22/22,
 32k + 1M context PASS, ladder c64 224.2 tok/s 64/64 ok).
 
+
+## Provenance & reproduction notes (for a fresh clone)
+
+- **Base image**: built from the public `domrockt/dsv41-sm80-hostkv` repo (their
+  Dockerfile pins the canoziia base `ghcr.io/canoziia/vllm-sm80@sha256:048c1bfe…`
+  and applies their sha-gated patch groups). Build their image first, tag it
+  `dsv41-sm80-hostkv:latest`, then build this repo's Dockerfile.
+- **The port**: `vllm_sm80_port/` + `csrc/` in this repo are the complete build
+  context (branch `exl3-port` state, adaptation of Morrowmake's `vllm_sm80`
+  EXL3 package onto the canoziia tree). The 2 files under `vllm_edits/` are
+  byte-verified overlays for the two registered vllm files.
+- **Paths**: `runb.sh` and `build-hybrid-1214.py` use this box's layout
+  (`/home/user/dsv41-1214/models/…`, `/mnt/models/…`, `/home/user/engram-dsv41`,
+  `/home/user/dsv41-dom.key`). Adapt the paths/binds to your host.
+- **Inputs you must obtain**: the official 476 GB DSv4.1-Flash-1214 checkpoint
+  (deepseek-ai, MIT) and the EXL3-2.9bpw export (Mia-AiLab, MIT, 197 GB —
+  `exl3_k_map.json` + `encoding/` included). The Engram tables come from the
+  official checkpoint via domrockt's `prepare-engram.sh` (190 GiB page-aligned
+  shards → Intel SATA SSD or NVMe).
+- **Licensing**: the port carries Morrowmake's `vllm_sm80` EXL3 package
+  (check their repo license) + exllamav3-derived kernel structure; the vllm
+  edits are Apache-2.0 (upstream vLLM); the checkpoints are MIT.
+- **Host prerequisites**: docker 29.x, NVIDIA driver 610.43.03-class, 4× SM80
+  64 GB, 251 GB host RAM (the Engram hostfunc design), ~1 TB fast disk.
+
 ## Stack identity
 
 | Piece | Value |
