@@ -1,0 +1,90 @@
+#!/bin/bash
+docker run \
+  -d \
+  --name dsv41-exl3-rungb \
+  --network host \
+  --ipc host \
+  --pid host \
+  --gpus '"device=0,1,2,3"' \
+  --ulimit memlock=-1:-1 \
+  --ulimit nofile=1048576:1048576 \
+  --privileged \
+  -e CUDA_DEVICE_ORDER=PCI_BUS_ID \
+  -e NVIDIA_DRIVER_CAPABILITIES=compute,utility \
+  -e CUDA_DISABLE_PERF_BOOST=1 \
+  -e HF_HUB_OFFLINE=1 \
+  -e PYTHONUNBUFFERED=1 \
+  -e TMPDIR=/root/.cache/tmp \
+  -e TRITON_CACHE_DIR=/root/.cache/triton \
+  -e TILELANG_CACHE_DIR=/root/.cache/tilelang \
+  -e CUDA_CACHE_PATH=/root/.cache/nv \
+  -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:False \
+  -e NCCL_IB_DISABLE=1 \
+  -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
+  -e VLLM_WORKER_SHUTDOWN_TIMEOUT_SECONDS=30 \
+  -e VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=32 \
+  -e VLLM_DSV4_MXFP4_DECODE_MAX_TOKENS=192 \
+  -e VLLM_DSPARK_DRAFT_HEAD_FP8=0 \
+  -e VLLM_DSV41_OPT_PROFILE=auto \
+  -e VLLM_DSV41_OFFLOAD_VISION_EMBED=1 \
+  -e VLLM_USE_BREAKABLE_CUDAGRAPH=1 \
+  -e VLLM_DSV41_SUBWIDTH_GRAPHS=1,2,4,8,16,32,64:2-5 \
+  -e VLLM_DSV41_ENGRAM_SHM_DIR=/engram-shm \
+  -e VLLM_DSV41_ENGRAM_SHM_REGISTER=0 \
+  -e VLLM_DSV41_ENGRAM_HOSTFUNC=1 \
+  -e VLLM_DSV41_ENGRAM_MADV=random \
+  -e VLLM_DSV41_ENGRAM_LOOKAHEAD=1 \
+  -e VLLM_DSV41_ENGRAM_HOSTFUNC_STATS=60 \
+  -e VLLM_DSV41_PREFILL_MOE_PIPE=2 \
+  -e VLLM_DSV41_PREFILL_2MB_OPROJ_ANY=1 \
+  -e VLLM_DSV41_HOST_KV_OFFLOAD=1 \
+  -e VLLM_DSV41_OFFLOAD_INDEXER_BLOCK_SIZE=512 \
+  -e VLLM_DSV41_UNI_SUBBLOCK_HITS=128 \
+  -e VLLM_DSV41_UNI_RESIDENT_TOKENS=672000 \
+  -e VLLM_DSV41_UNI_VARIANT_GRAPHS=12,38,64:2-6 \
+  -e VLLM_DSV41_HOST_KV_STATS=60 \
+  -e VLLM_KV_OFFLOAD_REPLICATED_WRITER_RANK=0 \
+  -e VLLM_DSV41_UNI_TIER_ROW_BYTES=368640 \
+  -e VLLM_EXL3_HYBRID=1 \
+  -e VLLM_EXL3_MOE_V2=1 \
+  -e VLLM_DEBUG_WORKSPACE=1 \
+  -e VLLM_EXL3_FAST_LOAD=1 \
+  -e VLLM_DSV41_OFFLOAD_VISION_EMBED=0 \
+  -e VLLM_API_KEY \
+  -v /home/user/dsv41-1214/models/DeepSeek-V4.1-Flash-1214-hybrid-exl3-fp8-1214:/models/DeepSeek-V4.1-Flash-1214-hybrid-exl3-fp8-1214:ro \
+  -v /home/user/dsv41-1214/models/DeepSeek-V4.1-Flash-1214-EXL3-2.9bpw:/models/DeepSeek-V4.1-Flash-1214-EXL3-2.9bpw:ro \
+  -v /mnt/models/DeepSeek-V4.1-Flash-1214:/models/DeepSeek-V4.1-Flash-1214:ro \
+  -v /home/user/domrockt-cache:/root/.cache \
+  -v /home/user/engram-dsv41:/engram-shm:ro \
+  dsv41-exl3-rungb:v9 /models/DeepSeek-V4.1-Flash-1214-hybrid-exl3-fp8-1214 \
+  --host=127.0.0.1 \
+  --port=8323 \
+  --sse-keep-alive-interval=15 \
+  --served-model-name=deepseek-v4.1-flash \
+  --trust-remote-code \
+  --disable-custom-all-reduce \
+  --dtype=bfloat16 \
+  --tensor-parallel-size=4 \
+  --decode-context-parallel-size=1 \
+  --pipeline-parallel-size=1 \
+  --max-model-len=1048576 \
+  --max-num-seqs=64 \
+  --max-num-batched-tokens=4096 \
+  '--compilation-config={"cudagraph_mode":"FULL_DECODE_ONLY","decode_cudagraph_capture_request_sizes":[1,2,4,8,16,32,64],"max_decode_cudagraph_capture_requests":64}' \
+  --kv-cache-dtype=auto \
+  --kv-cache-memory=2854400000 \
+  --prefix-cache-retention-interval=1024 \
+  --enable-prefix-caching \
+  --enable-prompt-tokens-details \
+  '--engram-config={"cpu_offload":true}' \
+  '--speculative-config={"method":"dspark","num_speculative_tokens":5,"use_local_argmax_reduction":true,"enable_adaptive_verification":true,"adaptive_verification_decay":0.95}' \
+  --tokenizer-mode=deepseek_v41 \
+  --enable-auto-tool-choice \
+  --tool-call-parser=deepseek_v41 \
+  --reasoning-parser=deepseek_v41 \
+  '--structured-outputs-config={"backend":"auto","disable_any_whitespace":false}' \
+  --long-prefill-token-threshold=2048 \
+  --prefill-schedule-interval=4 \
+  '--kv-transfer-config={"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_load_failure_policy":"recompute","kv_connector_extra_config":{"spec_name":"CPUOffloadingSpec","cpu_bytes_to_use":51539607552,"eviction_policy":"lru"}}' \
+  --load-format exl3 \
+  --mm-encoder-tp-mode data \
