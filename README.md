@@ -31,3 +31,7 @@ context_wkv_proj mapping, draft-aliased params, engram-table skip,
 Quality 22/22; 32k PASS; 1M needle PASS; decode 37–42 t/s bench /
 139.2 sequential (MOE_V2=1); ladder c8 228.7 / c16 289.9 / c32 232.1 /
 c64 225.3 (64/64 ok); KV 5,998,846 tokens = 5.72× concurrent 1M seats.
+
+---
+
+See [CREDITS.md](CREDITS.md) for the projects and people whose code this builds on — domrockt's host-KV stack, the canoziia SM80 base, Morrowmake's EXL3 package (exllamav3-derived kernels), deepseek-ai's checkpoint, Mia-AiLab's EXL3 export, and Sojun80's SojMMLU-30 benchmark.
