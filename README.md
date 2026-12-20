@@ -26,11 +26,13 @@ HEAD `beb51e9` — carried EXL3 kernels + the adaptation commits
 context_wkv_proj mapping, draft-aliased params, engram-table skip,
 **workspace13 pad fix** — the concurrent-shape workspace assert fix).
 
-## Measured (this exact config)
+## Measured (final adopted config)
 
-Quality 22/22; 32k PASS; 1M needle PASS; decode 37–42 t/s bench /
-139.2 sequential (MOE_V2=1); ladder c8 228.7 / c16 289.9 / c32 232.1 /
-c64 225.3 (64/64 ok); KV 5,998,846 tokens = 5.72× concurrent 1M seats.
+Quality 22/22 on all four config variants; 32k PASS; 1M needle PASS;
+SojMMLU-30 90/90 (thinking on, 64k budget); sequential 150.4 tok/s;
+ladder c8 246.2 / **c16 341.1 (peak)** / c32 245.4 / c64 238.9 (all 64/64 ok);
+KV 5,740,578 tokens device-side = 5.47× concurrent 1M seats (HOST_KV design:
+8.26 GiB host pool). Full A/B history in `results/llm-bench/`.
 
 ---
 

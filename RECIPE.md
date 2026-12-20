@@ -98,14 +98,26 @@ env/args beyond the domrockt defaults:
 3. `/health` on 8323 → smoke completion (`enable_thinking: false`).
 4. Full bench: `MidasMining/llm-bench` run_all / parallel / context legs.
 
-## Measured (this exact config)
+## Measured (final adopted config: seqs=64 + MOE_V2=1 + spec-3, adaptive off)
 
-- Quality 22/22 (100.0%) — re-verified at seqs=64
+- Quality 22/22 (100.0%) — re-verified on all four config variants
 - 32k context PASS; 1M needle PASS (found=True)
-- Decode 37–42 tok/s (500→6067-prompt completions, DSpark acceptance 2.3–3.3
-  mean, 39–68% rate); sequential 71.3 tok/s
-- Parallel: c8 115.2 / c16 150.7 / c32 205.3 / c64 224.2 tok/s — all 100% ok
-- KV 5,998,846 tokens = 5.72× concurrent 1M seats
+- Sequential: 150.4 tok/s (2450-tok generations, DSpark spec-3)
+- Parallel ladder: c8 246.2 / **c16 341.1 (peak, 2.27×)** / c32 245.4 /
+  c64 238.9 tok/s — all 100% ok, p50 TTFT ≤ 1.8 s through c16
+- SojMMLU-30 (thinking on, 64k budget, author's protocol): 90/90 across
+  v1+v2+v3 — see `results/sojmmlu-*-thinking64k.json`
+- KV 5,740,578 tokens device-side = 5.47× concurrent 1M seats
+  (8.26 GiB host pool; device reserve 2.66 GiB/rank)
+
+### Config evolution (bench history in `results/llm-bench/`)
+
+| Config | seq | c8 | c16 | c32 | c64 |
+|---|---|---|---|---|---|
+| base (spec-5, MOE_V2=0) | 71.3 | 115.2 | 150.7 | 205.3 | 224.2 |
+| + MOE_V2=1 | 139.2 | 228.7 | 289.9 | 232.1 | 225.3 |
+| **final (+ spec-3)** | **150.4** | **246.2** | **341.1** | **245.4** | **238.9** |
+
 
 ## Known issues
 
