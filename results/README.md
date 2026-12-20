@@ -14,3 +14,12 @@ run's no-thinking behavior), temperature 0.0, max_tokens 4096 (runner defaults).
 Comparison: the Anemone run (no-thinking) = strict 25/30, lenient 30/30 with
 the same bold-marker parse pattern. Rung B strict-scores 3 higher on the same
 parse rules; lenient ties at 30/30.
+
+## V2 + V3 (same run session)
+
+- **V2**: strict 23/30 (7 bold-marker parse misses), **lenient 30/30** — all 7
+  recovered answers match the key. (Anemone: strict 22/30, lenient 30/30.)
+- **V3**: 26/30 answered (4 parse-misses, all lenient-recoverable; NO 32k-token
+  run-ons on our config), unscored — the V3 grading key is private.
+  (Anemone: 28/30 answered, 2 hit the 32,768-token limit.)
+- Thinking pinned off on all runs (enable_thinking: false).
